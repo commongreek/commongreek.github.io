@@ -112,8 +112,12 @@ export function ReaderView({ id }: { id: string }) {
           {finished ? (
             <p aria-live="polite">
               Marked as read.{" "}
+              <a href="#/today" class="font-medium text-accent underline underline-offset-2">
+                Back to Today
+              </a>{" "}
+              or{" "}
               <a href="#/read" class="font-medium text-accent underline underline-offset-2">
-                Back to Read
+                choose another passage
               </a>
             </p>
           ) : (

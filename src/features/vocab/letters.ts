@@ -91,5 +91,8 @@ export const LETTER_NOTES: readonly string[] = [
   "Say the syllable with the accent mark (ά, ᾶ, ὰ) a little louder and longer. In “Say it” on word cards, that syllable is in capitals: LOH-ghohs.",
 ];
 
+/** New letter cards a day while the letter deck is on: 31 cards in about 4 days. */
+export const LETTERS_PER_DAY = 8;
+
 /** Keys in study order, for the queue. */
 export const LETTER_ORDER: readonly string[] = LETTERS.map((l) => l.key);

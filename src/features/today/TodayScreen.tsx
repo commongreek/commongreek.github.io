@@ -1,11 +1,13 @@
-import { Placeholder, Screen } from "../../lib/ui/Screen";
+import { LazyBody } from "../../lib/ui/LazyBody";
+import { Screen } from "../../lib/ui/Screen";
 
 export function TodayScreen() {
   return (
-    <Screen title="Today">
-      <Placeholder>
-        Your daily steps will show here: Vocab review, Speak along, Read, Retell and Grammar point.
-      </Placeholder>
+    <Screen title="Today" wide>
+      <LazyBody
+        load={() => import("./TodayBody").then((m) => m.TodayBody)}
+        failed="Today could not be loaded."
+      />
     </Screen>
   );
 }

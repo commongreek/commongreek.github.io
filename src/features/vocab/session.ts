@@ -13,10 +13,7 @@ import {
 } from "../../lib/srs";
 import type { BookId, Example, LexiconEntry } from "../../types/data";
 import type { StudyCard } from "../../types/store";
-import { LETTER_ORDER, LETTERS, type Letter } from "./letters";
-
-/** New letter cards a day while the letter deck is on: 31 cards in about 4 days. */
-export const LETTERS_PER_DAY = 8;
+import { LETTER_ORDER, LETTERS, LETTERS_PER_DAY, type Letter } from "./letters";
 
 /** What the card shows, from the lexicon or the letter deck. */
 export type CardContent =

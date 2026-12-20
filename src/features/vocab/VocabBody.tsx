@@ -36,6 +36,12 @@ export function VocabBody() {
               : `You reviewed ${s.reviewed} ${s.reviewed === 1 ? "card" : "cards"}.`}
             {s.nextDue && ` The next card is due in ${formatInterval(new Date(), s.nextDue)}.`}
           </p>
+          <a
+            href="#/today"
+            class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-medium text-on-accent"
+          >
+            Back to Today
+          </a>
         </Panel>
       );
     case "review":

@@ -66,7 +66,7 @@ export function PickerView() {
   );
 }
 
-function Suggestion(props: {
+export function Suggestion(props: {
   label: string;
   entry: PassageEntry;
   note?: string | undefined;
