@@ -1,0 +1,24 @@
+{
+  "name": "commongreek-www",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small progressive web app for daily Koine Greek study: vocab with spaced repetition, reading the Greek New Testament, and speaking practice in Restored Koine pronunciation.",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/commongreek/www.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/commongreek/www/issues"
+  },
+  "homepage": "https://github.com/commongreek/www#readme",
+  "keywords": []
+}
