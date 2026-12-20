@@ -11,7 +11,7 @@ licenses, listed here. The generated files also list their sources in a `sources
 
 | Source | What we use | License | Pinned version |
 | --- | --- | --- | --- |
-| [SBL Greek New Testament (SBLGNT)](https://github.com/LogosBible/SBLGNT) | The Greek text | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | via MorphGNT below |
+| [SBL Greek New Testament (SBLGNT)](https://github.com/LogosBible/SBLGNT) | The Greek text (via MorphGNT), and the editors' paragraphs (from its XML) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | commit `489e959` for the paragraphs |
 | [MorphGNT: SBLGNT Edition](https://github.com/morphgnt/sblgnt) | Lemmas, parsing codes, normalized forms | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | commit `aaed91e` |
 | [MorphGNT Morphological Lexicon](https://github.com/morphgnt/morphological-lexicon) | Short meanings and dictionary forms (`lexemes.yaml`) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | commit `0dca2af` |
 | [Dodson Greek-English Lexicon](https://github.com/biblicalhumanities/Dodson-Greek-Lexicon) | Not downloaded; the meanings in `lexemes.yaml` are based on it | Public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)) | — |
@@ -29,7 +29,7 @@ Credits:
 
 ## License of the generated files
 
-The files in `public/data/` (book files, `books.json`, `lexicon.json`, `examples/`) are adapted from
+The files in `public/data/` (book files, `books.json`, `lexicon.json`, `examples/`, `passages.json`) are adapted from
 MorphGNT and its lexicon, so they are shared under the same license, **CC BY-SA 3.0**,
 with credit to the sources above. The Greek text in them stays under CC BY 4.0.
 
@@ -71,6 +71,15 @@ These are not from a source. Each one says why it was needed.
   1 John or Mark when there is one (the first-year reading in `docs/plan.md`), otherwise
   from any book. Each example has the same verse in English from the BSB, matched by
   book, chapter and verse; a verse with English is preferred (today every example has one).
+
+## Reading passages
+
+`passages.json` lists the passages the Read screen offers (`scripts/lib/passages.ts`).
+They come from the paragraphs in the SBLGNT XML. A paragraph that starts inside a verse
+starts at its next whole verse. A paragraph over 150 words is split at verse breaks into
+parts of about equal length, and one under 20 words is joined to the next (or, at the end
+of a book, to the one before). For each passage the file has the word count and how often
+each lemma occurs, so the app can work out how much of it you know.
 
 ## What the script changes in the text
 

@@ -2,15 +2,20 @@ import type { ComponentChildren } from "preact";
 
 interface ScreenProps {
   title: string;
+  /** Wider on desktop, for a reader with a side panel. */
+  wide?: boolean;
   children?: ComponentChildren;
 }
 
 /** Page frame for one section: heading plus content, with the design's side margins. */
-export function Screen({ title, children }: ScreenProps) {
+export function Screen({ title, wide = false, children }: ScreenProps) {
   return (
     <section
       aria-labelledby="screen-title"
-      class="mx-auto w-full max-w-[660px] px-4 py-6 md:px-0 md:py-10"
+      class={
+        "mx-auto w-full px-4 py-6 md:px-0 md:py-10 " +
+        (wide ? "max-w-[660px] md:max-w-5xl" : "max-w-[660px]")
+      }
     >
       <h1
         id="screen-title"

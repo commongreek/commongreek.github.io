@@ -3,13 +3,15 @@ import type { BookId, DataSource } from "../../src/types/data.ts";
 // Pinned commits, so every run makes the same data. See data/README.md for licenses.
 export const MORPHGNT_COMMIT = "aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d";
 export const LEXEMES_COMMIT = "0dca2af89f413cbb24f617ddbdc347e9d798ddf3";
+/** LogosBible/SBLGNT: its XML has the editors' paragraphs, which MorphGNT leaves out. */
+export const SBLGNT_COMMIT = "489e9591fcb25c7d13c953247376aec4e3b5f431";
 
 const MORPHGNT_BASE = `https://raw.githubusercontent.com/morphgnt/sblgnt/${MORPHGNT_COMMIT}`;
 export const LEXEMES_URL = `https://raw.githubusercontent.com/morphgnt/morphological-lexicon/${LEXEMES_COMMIT}/lexemes.yaml`;
 
 export const SBLGNT: DataSource = {
   name: "SBL Greek New Testament (SBLGNT)",
-  credit: "Copyright 2010 Society of Biblical Literature and Logos Bible Software",
+  credit: `Copyright 2010 Society of Biblical Literature and Logos Bible Software. Paragraphs from LogosBible/SBLGNT commit ${SBLGNT_COMMIT.slice(0, 7)}`,
   license: "CC BY 4.0",
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   url: "https://github.com/LogosBible/SBLGNT",
@@ -100,4 +102,9 @@ export const BOOKS: BookSource[] = LIST.map(([id, name, code]) => ({
 
 export function morphgntUrl(book: BookSource): string {
   return `${MORPHGNT_BASE}/${book.file}`;
+}
+
+/** The SBLGNT XML for a book: data/sblgnt/xml/<OSIS id>.xml. */
+export function sblgntXmlUrl(book: BookSource): string {
+  return `https://raw.githubusercontent.com/LogosBible/SBLGNT/${SBLGNT_COMMIT}/data/sblgnt/xml/${book.id}.xml`;
 }

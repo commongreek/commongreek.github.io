@@ -1,5 +1,6 @@
 // npm run data: download MorphGNT (SBLGNT), its lexicon (lexemes.yaml) and the Berean
-// Standard Bible (English for the example verses), and write
+// Standard Bible (English for the example verses), plus the SBLGNT XML for its paragraphs,
+// and write
 // public/data/books.json, public/data/lexicon.json and public/data/books/<id>.json.
 // Downloads are kept in data/.cache so later runs work offline.
 
@@ -19,6 +20,7 @@ import {
 import { createHash } from "node:crypto";
 import { parseBsb } from "./lib/bsb.ts";
 import { parseLexemes } from "./lib/lexemes.ts";
+import { buildPassages, paragraphStarts, passageIndex } from "./lib/passages.ts";
 import { GLOSS_OVERRIDES } from "./lib/overrides.ts";
 import { parseMorphFile } from "./lib/morphgnt.ts";
 import {
@@ -29,6 +31,8 @@ import {
   LEXEMES_URL,
   MORPHGNT_COMMIT,
   morphgntUrl,
+  SBLGNT_COMMIT,
+  sblgntXmlUrl,
   SOURCES,
 } from "./lib/sources.ts";
 
@@ -72,7 +76,11 @@ async function main() {
         morphgntUrl(book),
         `morphgnt-${MORPHGNT_COMMIT.slice(0, 7)}/${book.file}`,
       );
-      return { book, lines: parseMorphFile(text) };
+      const xml = await download(
+        sblgntXmlUrl(book),
+        `sblgnt-${SBLGNT_COMMIT.slice(0, 7)}/${book.id}.xml`,
+      );
+      return { book, lines: parseMorphFile(text), starts: paragraphStarts(xml) };
     }),
   );
 
@@ -103,6 +111,17 @@ async function main() {
     `\nlexicon: ${lexicon.entries.length} lemmas, ${lexicon.tokens} words ${kb(lexSize.raw)} ${kb(lexSize.gzip)} gzip`,
   );
   console.log(`largest book: ${largest.id} ${kb(largest.gzip)} gzip`);
+
+  const rank = new Map(lexicon.entries.map((e, i) => [e[0], i]));
+  const passages = bookFiles.flatMap((file, i) =>
+    buildPassages(file, parsed[i]?.starts ?? [], rank),
+  );
+  const passageSize = await writeJson(join(OUT, "passages.json"), passageIndex(passages, SOURCES));
+  const lengths = passages.map((p) => p[5]).sort((a, b) => a - b);
+  console.log(
+    `passages: ${passages.length}; words min ${lengths[0]}, median ${lengths[Math.floor(lengths.length / 2)]}, ` +
+      `max ${lengths[lengths.length - 1]};${kb(passageSize.raw)}${kb(passageSize.gzip)} gzip`,
+  );
 
   const bsbText = await download(BSB_URL, `bsb-${BSB_SHA256.slice(0, 7)}.txt`);
   const bsbHash = createHash("sha256").update(bsbText, "utf8").digest("hex");

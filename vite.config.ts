@@ -37,7 +37,12 @@ export default defineConfig({
       },
       workbox: {
         // The app, plus the book list and lexicon (made by `npm run data`).
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "data/books.json", "data/lexicon.json"],
+        globPatterns: [
+          "**/*.{js,css,html,svg,png,woff2}",
+          "data/books.json",
+          "data/lexicon.json",
+          "data/passages.json",
+        ],
         navigateFallback: "index.html",
         // Each book and examples file is saved the first time it loads, then read from the cache
         // (and refreshed in the background when online).

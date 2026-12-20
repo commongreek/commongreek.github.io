@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseRoute, sectionHref, SECTIONS, SETTINGS_HREF } from "./sections";
+import { parseParam, parseRoute, sectionHref, SECTIONS, SETTINGS_HREF } from "./sections";
 
 describe("parseRoute", () => {
   it("maps each section href back to its id", () => {
@@ -23,5 +23,13 @@ describe("parseRoute", () => {
 
   it("keeps the five sections in the order from the design", () => {
     expect(SECTIONS.map((s) => s.label)).toEqual(["Today", "Vocab", "Read", "Speak", "Progress"]);
+  });
+});
+
+describe("parseParam", () => {
+  it("returns what follows the screen id", () => {
+    expect(parseParam("#/read/John.1.1-1.5")).toBe("John.1.1-1.5");
+    expect(parseParam("#/read")).toBe("");
+    expect(parseParam("")).toBe("");
   });
 });

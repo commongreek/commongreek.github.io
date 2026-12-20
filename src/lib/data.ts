@@ -7,6 +7,7 @@ import {
   type Example,
   type Examples,
   type Lexicon,
+  type PassageIndex,
 } from "../types/data";
 
 // Files made by `npm run data`. The service worker keeps them for offline use:
@@ -36,6 +37,9 @@ export const loadBookIndex = () => load<BookIndex>("books.json");
 
 /** Every lemma, most frequent first, with its meaning. */
 export const loadLexicon = () => load<Lexicon>("lexicon.json");
+
+/** Every reading passage, with the lemma counts for coverage. */
+export const loadPassages = () => load<PassageIndex>("passages.json");
 
 /** One whole book in one request. */
 export const loadBook = (id: BookId) => load<BookFile>(`books/${id}.json`);

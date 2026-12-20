@@ -1,7 +1,7 @@
 // Data files made by `npm run data` (scripts/data.ts) and read by the app.
 // Change DATA_FORMAT when the shape of these types changes.
 
-export const DATA_FORMAT = 3;
+export const DATA_FORMAT = 4;
 
 /** OSIS book ids, in New Testament order. */
 export type BookId =
@@ -136,4 +136,27 @@ export interface Examples {
   format: typeof DATA_FORMAT;
   start: number;
   examples: Example[];
+}
+
+/**
+ * One reading passage: an SBLGNT paragraph, with long ones split and tiny ones joined
+ * (scripts/lib/passages.ts). `lemmas` is flat [step, count, step, count…] for coverage:
+ * each lemma's index in lexicon.entries, as the difference from the index before it
+ * (indexes go up), and how often it occurs here. See passageLemmas() in src/lib/passages.ts.
+ */
+export type PassageEntry = [
+  book: BookId,
+  startChapter: number,
+  startVerse: number,
+  endChapter: number,
+  endVerse: number,
+  words: number,
+  lemmas: number[],
+];
+
+/** public/data/passages.json: every passage of the NT, in book order. */
+export interface PassageIndex {
+  format: typeof DATA_FORMAT;
+  sources: DataSource[];
+  passages: PassageEntry[];
 }

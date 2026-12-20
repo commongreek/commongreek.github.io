@@ -31,3 +31,9 @@ export function parseRoute(hash: string): RouteId {
   if (id === "settings") return "settings";
   return SECTIONS.find((s) => s.id === id)?.id ?? "today";
 }
+
+/** The part of the hash after the screen: "#/read/John.1.1-1.5" → "John.1.1-1.5"; "" if none. */
+export function parseParam(hash: string): string {
+  const parts = hash.replace(/^#\/?/, "").split("?")[0]?.split("/") ?? [];
+  return decodeURIComponent(parts.slice(1).join("/"));
+}
