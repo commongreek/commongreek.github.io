@@ -109,6 +109,7 @@ The app is TypeScript and Preact, built with Vite into static files for a free h
 | --- | --- | --- |
 | Language and build | TypeScript, Vite | Typed code, fast builds, static output |
 | UI | Preact with `@preact/signals` | React API, tiny bundle, fine-grained updates |
+| Styling | Tailwind CSS v4 | No runtime JS, only used classes ship, theme tokens in one place |
 | PWA | `vite-plugin-pwa` | Service worker and manifest for offline use and Home Screen install |
 | Storage | Dexie (IndexedDB) | Typed tables for cards, review logs, passage schedules and recordings |
 | Scheduling | `ts-fsrs` | One scheduler for vocab cards and spoken passages |

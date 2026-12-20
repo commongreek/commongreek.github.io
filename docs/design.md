@@ -56,6 +56,37 @@ Grammar terms the learner needs get a blue dotted underline. Tap (or click) open
 - Accent (blue) marks the primary action, progress, selection and the reader's pitch line.
 - Amber (orange) marks the streak, unknown words, "Stumbled"/"Again", and your own pitch line.
 
+## Tailwind setup
+
+Styling uses Tailwind CSS v4 (`@tailwindcss/vite`). The tokens above are CSS custom properties that switch with the theme, mapped into Tailwind once, so components never need `dark:` variants for color:
+
+```css
+@import "tailwindcss";
+
+:root {
+  --bg: #F6F7F9; --surface: #FFFFFF; --border: #E2E5EA; --text: #14171C; --muted: #5B6472;
+  --accent: #2F55C8; --accent-soft: #EAF0FD; --on-accent: #FFFFFF; --amber: #8F4506; --amber-soft: #FCEFDD;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { /* dark values */ }
+}
+:root[data-theme="dark"] { /* dark values */ }
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-border: var(--border);
+  --color-text: var(--text); --color-muted: var(--muted); --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft); --color-on-accent: var(--on-accent);
+  --color-amber: var(--amber); --color-amber-soft: var(--amber-soft);
+  --font-greek: "Gentium Book Plus", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+```
+
+- The manual override sets `data-theme="light"` or `"dark"` on `<html>`; with no attribute the system setting wins.
+- Use only these colors (`bg-surface`, `text-muted`, `border-border`, `bg-accent text-on-accent`, `text-amber`…), never Tailwind's default palette.
+- Greek text uses `font-greek`.
+- Default Tailwind spacing, radius and type scales are fine; the sizes below are targets, not exact values.
+
 ## Type
 
 - Greek: Gentium Book Plus (self-hosted, subset to Greek and Latin). Reading text 21px mobile / 24px desktop, line height 1.7.
