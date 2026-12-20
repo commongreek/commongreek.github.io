@@ -3,6 +3,9 @@ import {
   type BookFile,
   type BookId,
   type BookIndex,
+  EXAMPLES_PER_FILE,
+  type Example,
+  type Examples,
   type Lexicon,
 } from "../types/data";
 
@@ -36,3 +39,10 @@ export const loadLexicon = () => load<Lexicon>("lexicon.json");
 
 /** One whole book in one request. */
 export const loadBook = (id: BookId) => load<BookFile>(`books/${id}.json`);
+
+/** The example verse for the lemma at this index in lexicon.entries (one file per 500). */
+export async function loadExample(index: number): Promise<Example | undefined> {
+  const file = Math.floor(index / EXAMPLES_PER_FILE);
+  const data = await load<Examples>(`examples/${file}.json`);
+  return data.examples[index - data.start];
+}

@@ -9,6 +9,15 @@ export interface MorphLine {
   lemma: string;
 }
 
+/**
+ * SBLGNT marks the places where its apparatus lists variant readings with the signs
+ * U+2E00 to U+2E05 (⸀ ⸁ ⸂ ⸃ ⸄ ⸅). Without the apparatus they mean nothing to a reader,
+ * so they are removed from the printed text. Punctuation and ⟦ ⟧ stay.
+ */
+export function stripVariantMarkers(text: string): string {
+  return text.replace(/[\u2E00-\u2E05]/g, "");
+}
+
 // Columns: book/chapter/verse (BBCCVV), part of speech, parsing code, text, word, normalized word, lemma.
 export function parseMorphLine(line: string): MorphLine {
   const cols = line.trim().split(" ");
@@ -29,7 +38,7 @@ export function parseMorphLine(line: string): MorphLine {
     chapter: Number(ref.slice(2, 4)),
     verse: Number(ref.slice(4, 6)),
     morph: pos + parsing,
-    text: text.normalize("NFC"),
+    text: stripVariantMarkers(text).normalize("NFC"),
     normalized: normalized.normalize("NFC"),
     lemma: lemma.normalize("NFC"),
   };

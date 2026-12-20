@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { bookInfo, buildBook, buildLexicon, makeLookup, missingMeanings } from "./build.ts";
+import {
+  bookInfo,
+  buildBook,
+  buildExamples,
+  buildLexicon,
+  makeLookup,
+  missingMeanings,
+  splitExamples,
+} from "./build.ts";
 import type { LexEntry } from "./lexemes.ts";
 import { parseMorphFile } from "./morphgnt.ts";
 
@@ -83,8 +91,10 @@ describe("buildLexicon", () => {
     expect(lexicon.tokens).toBe(11);
   });
 
-  it("puts the most frequent lemma first, with headword and meaning", () => {
-    expect(lexicon.entries[0]).toEqual(["εἰμί", "I am", "εἰμί", 3]);
+  it("puts the most frequent lemma first, with headword, meaning and grammar", () => {
+    expect(lexicon.entries[0]).toEqual(["εἰμί", "I am", "εἰμί", 3, "V-", "verb", "", ""]);
+    const logos = lexicon.entries.find((e) => e[0] === "λόγος");
+    expect(logos?.slice(4)).toEqual(["N-", "noun · masculine", "λόγος", ""]);
     const counts = lexicon.entries.map((e) => e[3]);
     expect(counts).toEqual([...counts].sort((a, b) => b - a));
   });
@@ -92,5 +102,36 @@ describe("buildLexicon", () => {
   it("reports lemmas with no meaning", () => {
     // οὗτος and καί are not in the test lexicon
     expect(missingMeanings(lexicon).sort()).toEqual(["καί", "οὗτος"].sort());
+  });
+});
+
+describe("buildExamples", () => {
+  const john = buildBook({ id: "John", name: "John", file: "64-Jn-morphgnt.txt" }, JOHN, lookup);
+  const lexicon = buildLexicon([JOHN], lookup);
+  const examples = buildExamples([john], lexicon);
+
+  it("gives every lemma an example, in lexicon order, with the word marked", () => {
+    expect(examples).toHaveLength(lexicon.entries.length);
+    const i = lexicon.entries.findIndex((e) => e[0] === "λόγος");
+    const [book, chapter, verse, text, word] = examples[i] ?? [];
+    expect([book, chapter, verse]).toEqual(["John", 1, 1]);
+    expect(text?.split(" ")[word ?? -1]).toBe("λόγος,");
+  });
+
+  it("prefers a verse of 5 to 25 words over a shorter one", () => {
+    // εἰμί is in 1:1 (5 words) and 1:2 (2 words): 1:1 wins.
+    const i = lexicon.entries.findIndex((e) => e[0] === "εἰμί");
+    expect(examples[i]?.slice(0, 3)).toEqual(["John", 1, 1]);
+  });
+
+  it("splits examples into files by frequency rank", () => {
+    const first = examples[0];
+    if (!first) throw new Error("no examples");
+    const files = splitExamples(Array.from({ length: 1200 }, () => first));
+    expect(files.map((f) => [f.start, f.examples.length])).toEqual([
+      [0, 500],
+      [500, 500],
+      [1000, 200],
+    ]);
   });
 });

@@ -39,15 +39,15 @@ export default defineConfig({
         // The app, plus the book list and lexicon (made by `npm run data`).
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}", "data/books.json", "data/lexicon.json"],
         navigateFallback: "index.html",
-        // Each book is saved the first time it loads, then read from the cache
+        // Each book and examples file is saved the first time it loads, then read from the cache
         // (and refreshed in the background when online).
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.includes("/data/books/"),
+            urlPattern: ({ url }) => /\/data\/(books|examples)\//.test(url.pathname),
             handler: "StaleWhileRevalidate",
             options: {
               cacheName: "cg-books",
-              expiration: { maxEntries: 30 },
+              expiration: { maxEntries: 45 },
             },
           },
         ],

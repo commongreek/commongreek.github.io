@@ -1,8 +1,14 @@
 // What the app stores in IndexedDB (src/lib/db.ts). One user, one browser.
-// Card and passage scheduling state uses the ts-fsrs types as they are, so the
-// scheduler can read and write rows with no conversion.
+// Card and passage scheduling state uses the ts-fsrs (FSRS-7) types as they are, so
+// the scheduler can read and write rows with no conversion. Note: ts-fsrs keeps its own
+// `cardId` field inside the state; our primary key is `id`.
 
-import type { Card as FsrsCard, ReviewLog as FsrsReviewLog } from "ts-fsrs";
+import type { DefaultSchedulerCard, DefaultSchedulerRevlog } from "ts-fsrs";
+
+/** FSRS-7 scheduling state: dueAt, lastReviewAt, stability, stabilityFast, difficulty… */
+export type FsrsCard = DefaultSchedulerCard<"FSRS-7">;
+/** FSRS-7 review log: the state before the review, plus rating and reviewTime. */
+export type FsrsReviewLog = DefaultSchedulerRevlog<"FSRS-7">;
 import type { BookId } from "./data";
 
 export type CardKind = "lemma" | "letter";
@@ -74,6 +80,8 @@ export interface Settings {
   id: "settings";
   /** New vocab cards a day (5–10). */
   newCardsPerDay: number;
+  /** True once the learner retires the letter deck: its cards are not shown again. */
+  lettersRetired: boolean;
   /** When the app first ran in this browser. */
   firstRun: Date;
 }

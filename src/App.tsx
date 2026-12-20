@@ -2,21 +2,23 @@ import type { FunctionComponent } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import { ProgressScreen } from "./features/progress/ProgressScreen";
 import { ReadScreen } from "./features/read/ReadScreen";
+import { SettingsScreen } from "./features/settings/SettingsScreen";
 import { SpeakScreen } from "./features/speak/SpeakScreen";
 import { TodayScreen } from "./features/today/TodayScreen";
 import { VocabScreen } from "./features/vocab/VocabScreen";
 import { route } from "./lib/router";
-import type { SectionId } from "./lib/sections";
+import type { RouteId } from "./lib/sections";
 import { Footer } from "./lib/ui/Footer";
 import { Nav } from "./lib/ui/Nav";
-import { SourceLink } from "./lib/ui/SourceLink";
+import { SettingsLink } from "./lib/ui/SettingsLink";
 
-const SCREENS: Record<SectionId, FunctionComponent> = {
+const SCREENS: Record<RouteId, FunctionComponent> = {
   today: TodayScreen,
   vocab: VocabScreen,
   read: ReadScreen,
   speak: SpeakScreen,
   progress: ProgressScreen,
+  settings: SettingsScreen,
 };
 
 export function App() {
@@ -41,7 +43,7 @@ export function App() {
           <Nav />
         </div>
         <div class="flex justify-end">
-          <SourceLink />
+          <SettingsLink />
         </div>
       </header>
 

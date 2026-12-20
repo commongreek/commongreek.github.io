@@ -31,7 +31,7 @@ Read these before starting work:
 
 ## Conventions
 
-- Feature folders under `src/features/` (`today`, `vocab`, `read`, `speak`, `progress`), shared code in `src/lib/`, data types in `src/types/`.
+- Feature folders under `src/features/` (`today`, `vocab`, `read`, `speak`, `progress`, `settings`), shared code in `src/lib/`, data types in `src/types/`.
 - Heavy work (pitch tracking, DTW, later the phoneme model) runs in Web Workers.
 - Write unit tests (Vitest) for scheduling, passage coverage, and the Greek-to-IPA converter.
 - Keep components small; state in signals or Dexie live queries, not prop chains.

@@ -5,8 +5,16 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { DATA_FORMAT, type BookIndex } from "../src/types/data.ts";
-import { bookInfo, buildBook, buildLexicon, makeLookup, missingMeanings } from "./lib/build.ts";
+import { DATA_FORMAT, type BookFile, type BookIndex } from "../src/types/data.ts";
+import {
+  bookInfo,
+  buildBook,
+  buildExamples,
+  splitExamples,
+  buildLexicon,
+  makeLookup,
+  missingMeanings,
+} from "./lib/build.ts";
 import { parseLexemes } from "./lib/lexemes.ts";
 import { GLOSS_OVERRIDES } from "./lib/overrides.ts";
 import { parseMorphFile } from "./lib/morphgnt.ts";
@@ -67,8 +75,10 @@ async function main() {
 
   const index: BookIndex = { format: DATA_FORMAT, sources: SOURCES, books: [] };
   let largest = { id: "", gzip: 0 };
+  const bookFiles: BookFile[] = [];
   for (const { book, lines } of parsed) {
     const file = buildBook(book, lines, lookup);
+    bookFiles.push(file);
     const size = await writeJson(join(OUT, "books", `${book.id}.json`), file);
     index.books.push(bookInfo(file));
     if (size.gzip > largest.gzip) largest = { id: book.id, gzip: size.gzip };
@@ -88,6 +98,15 @@ async function main() {
     `\nlexicon: ${lexicon.entries.length} lemmas, ${lexicon.tokens} words ${kb(lexSize.raw)} ${kb(lexSize.gzip)} gzip`,
   );
   console.log(`largest book: ${largest.id} ${kb(largest.gzip)} gzip`);
+
+  const files = splitExamples(buildExamples(bookFiles, lexicon));
+  const exSizes: number[] = [];
+  for (const [n, file] of files.entries()) {
+    exSizes.push((await writeJson(join(OUT, "examples", `${n}.json`), file)).gzip);
+  }
+  console.log(
+    `examples: ${files.length} files; gzip ${exSizes.map((n) => Math.round(n / 1024)).join(", ")} kB`,
+  );
 
   // Every word must have a meaning: a student who taps a word must always get one.
   const missing = missingMeanings(lexicon);

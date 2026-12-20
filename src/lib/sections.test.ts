@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { parseRoute, sectionHref, SECTIONS } from "./sections";
+import { parseRoute, sectionHref, SECTIONS, SETTINGS_HREF } from "./sections";
 
 describe("parseRoute", () => {
   it("maps each section href back to its id", () => {
     for (const s of SECTIONS) expect(parseRoute(sectionHref(s.id))).toBe(s.id);
+  });
+
+  it("knows the Settings screen", () => {
+    expect(parseRoute(SETTINGS_HREF)).toBe("settings");
   });
 
   it("sends an empty or unknown hash to Today", () => {

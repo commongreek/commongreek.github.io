@@ -25,7 +25,7 @@ Credits:
 
 ## License of the generated files
 
-The files in `public/data/` (book files, `books.json`, `lexicon.json`) are adapted from
+The files in `public/data/` (book files, `books.json`, `lexicon.json`, `examples/`) are adapted from
 MorphGNT and its lexicon, so they are shared under the same license, **CC BY-SA 3.0**,
 with credit to the sources above. The Greek text in them stays under CC BY 4.0.
 
@@ -53,9 +53,48 @@ These are not from a source. Each one says why it was needed.
 | συναπάγομαι | I am carried away with; I associate with | No meaning in `lexemes.yaml`. Uses: Gal 2:13, Rom 12:16. |
 | ὀδυνάομαι | I am in pain, I suffer anguish | `lexemes.yaml` gives the active meaning "I torment, pain"; all NT uses are middle or passive (Luke 2:48; 16:24, 25; Acts 20:38). |
 
-## What the script does not change
+## Grammar labels and example verses
 
+- **Grammar labels** (`scripts/lib/grammar.ts`). Each lemma gets its most common MorphGNT
+  part of speech and a plain label ("noun · masculine", "pronoun (this, that)"). Instead of
+  "2nd declension", nouns and adjectives name a model word with the same endings, taken
+  from the most frequent words: λόγος, ἔργον, φωνή, ἡμέρα, δόξα, μαθητής, ὄνομα, πόλις,
+  βασιλεύς, ἔθνος, πατήρ, σάρξ, Ἠλίας, Ἰούδας (nouns) and ἀγαθός, ἅγιος, αἰώνιος, ἀληθής
+  (adjectives). Words with their own forms say "irregular forms"; indeclinable words say
+  "does not change form".
+- **Example verses** (`public/data/examples/<n>.json`, 500 lemmas per file in frequency
+  order). For each lemma: the shortest verse of 5 to 25 words that contains it, from John,
+  1 John or Mark when there is one (the first-year reading in `docs/plan.md`), otherwise
+  from any book.
+
+## What the script changes in the text
+
+- SBLGNT marks the places where its apparatus lists variant readings with the signs
+  ⸀ ⸁ ⸂ ⸃ ⸄ ⸅ (U+2E00 to U+2E05). Without the apparatus they mean nothing to a reader, so
+  the script removes them from the printed text. Punctuation, the elision mark (δι’) and
+  the double brackets ⟦ ⟧ stay.
 - All Greek text is stored in Unicode NFC form.
-- Each word keeps MorphGNT's text, normalized form, lemma, part of speech and parsing code.
-  Nothing in the text or the analysis is changed.
+- Nothing else in the text or the analysis is changed: each word keeps MorphGNT's text,
+  normalized form, lemma, part of speech and parsing code.
 - `lexicon.json` lists every lemma with its count in the New Testament, most frequent first.
+
+## Letter sounds
+
+The letter deck (`src/features/vocab/letters.ts`) teaches Restored Koine, Randall Buth's
+system. The hints are our own wording.
+
+- **Main source:** Randall Buth, "Ἡ Κοινὴ Προφορά: Notes on the Pronunciation System of
+  Koiné Greek" (Biblical Language Center, 2012),
+  <https://www.biblicallanguagecenter.com/wp-content/uploads/2012/08/Koine-Pronunciation-2012.pdf>.
+  It gives the seven vowels ([i] ι/ει, [e] η, [ɛ] ε/αι, [a] α, [o] ο/ω, [u] ου, [y] υ/οι),
+  αυ/ευ/ηυ with [v]/[f], soft β γ δ φ θ χ, no rough breathing, and a silent iota subscript.
+- **Check:** "Modern and Koine Pronunciation", <https://grammar.katabiblon.com/?page=mo>,
+  "Living Koine" column. It agrees with Buth where both cover a sound. It is the only
+  source for ζ, λ, μ, ν, ξ, σ, ψ and for γ as "ng" in γγ, γκ, γξ, γχ.
+- **Our choices where the sources are silent or differ:**
+  - ρ is a tap, as in Modern Greek (Buth chooses consonants close to Modern Greek). The
+    check page says a trill.
+  - π, τ, κ have no puff of air, as in Modern Greek and both sources' examples (Buth: "t"
+    in *stop*).
+  - The accent is stress. Buth does not say this directly, but he rejects pitch accent as
+    hard for learners and aims for a system close to Modern Greek, which uses stress.

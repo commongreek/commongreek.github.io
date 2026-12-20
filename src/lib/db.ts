@@ -19,7 +19,7 @@ export class StudyDb extends Dexie {
 
   constructor(name = "common-greek") {
     super(name);
-    // Only indexed fields are listed. Add a new version() to change this; never edit version 1.
+    // Only indexed fields are listed. Add a new version() to change this; never edit old ones.
     this.version(1).stores({
       cards: "id, kind, due",
       passages: "id, due",
@@ -28,12 +28,20 @@ export class StudyDb extends Dexie {
       routine: "date",
       settings: "id",
     });
+    // Version 2: FSRS-7 state (ts-fsrs 6) uses dueAt and reviewTime. The tables were
+    // still empty when this changed, so no data needs converting.
+    this.version(2).stores({
+      cards: "id, kind, dueAt",
+      passages: "id, dueAt",
+      reviews: "++id, [target+targetId], reviewTime",
+    });
   }
 }
 
 export const DEFAULT_SETTINGS: Omit<Settings, "firstRun"> = {
   id: "settings",
   newCardsPerDay: 7,
+  lettersRetired: false,
 };
 
 export const db = new StudyDb();
@@ -42,7 +50,7 @@ export const db = new StudyDb();
 export async function getSettings(): Promise<Settings> {
   return db.transaction("rw", db.settings, async () => {
     const row = await db.settings.get("settings");
-    if (row) return row;
+    if (row) return { ...DEFAULT_SETTINGS, ...row }; // fields added later get their defaults
     const fresh: Settings = { ...DEFAULT_SETTINGS, firstRun: new Date() };
     await db.settings.add(fresh);
     return fresh;

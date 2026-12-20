@@ -1,7 +1,7 @@
 // Data files made by `npm run data` (scripts/data.ts) and read by the app.
 // Change DATA_FORMAT when the shape of these types changes.
 
-export const DATA_FORMAT = 1;
+export const DATA_FORMAT = 2;
 
 /** OSIS book ids, in New Testament order. */
 export type BookId =
@@ -86,8 +86,21 @@ export interface BookIndex {
  * One lemma in public/data/lexicon.json.
  * - headword: dictionary form with article or endings ("λόγος, ου, ὁ"); the lemma if there is none
  * - count: occurrences in the whole New Testament
+ * - pos: the lemma's most common MorphGNT part of speech ("N-", "V-", "RP"…)
+ * - grammar: plain label, e.g. "noun · masculine" or "pronoun (this, that)"
+ * - model: a word with the same endings ("λόγος"), or ""
+ * - note: "irregular forms", "does not change form", "middle forms", or ""
  */
-export type LexiconEntry = [lemma: string, gloss: string, headword: string, count: number];
+export type LexiconEntry = [
+  lemma: string,
+  gloss: string,
+  headword: string,
+  count: number,
+  pos: string,
+  grammar: string,
+  model: string,
+  note: string,
+];
 
 /** public/data/lexicon.json: every lemma, most frequent first (index + 1 = frequency rank). */
 export interface Lexicon {
@@ -95,4 +108,24 @@ export interface Lexicon {
   sources: DataSource[];
   tokens: number;
   entries: LexiconEntry[];
+}
+
+/**
+ * An example verse for a lemma.
+ * - text: the verse as printed, words separated by single spaces
+ * - word: index (in text.split(" ")) of the first word with this lemma
+ */
+export type Example = [book: BookId, chapter: number, verse: number, text: string, word: number];
+
+/** Lemmas per examples file. */
+export const EXAMPLES_PER_FILE = 500;
+
+/**
+ * public/data/examples/<n>.json: the examples for lexicon.entries[start] to
+ * lexicon.entries[start + EXAMPLES_PER_FILE - 1], where start = n * EXAMPLES_PER_FILE.
+ */
+export interface Examples {
+  format: typeof DATA_FORMAT;
+  start: number;
+  examples: Example[];
 }

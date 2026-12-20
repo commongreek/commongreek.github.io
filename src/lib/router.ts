@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
-import { parseRoute, type SectionId } from "./sections";
+import { parseRoute, type RouteId } from "./sections";
 
-export const route = signal<SectionId>(parseRoute(location.hash));
+export const route = signal<RouteId>(parseRoute(location.hash));
 
 export function startRouter(): void {
   window.addEventListener("hashchange", () => {

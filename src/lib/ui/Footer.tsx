@@ -1,4 +1,5 @@
-import { REPO_URL } from "./SourceLink";
+/** The app is open source; this is its repository. */
+export const REPO_URL = "https://github.com/commongreek/commongreek.github.io";
 
 /** Credits for the Greek text and word data, at the end of every page. */
 export function Footer() {
@@ -8,14 +9,21 @@ export function Footer() {
         Greek text: SBLGNT (CC BY 4.0). Word analysis and meanings: MorphGNT (CC BY-SA 3.0), with
         meanings based on the Dodson lexicon (public domain).
       </p>
-      <a
-        href={`${REPO_URL}/blob/main/data/README.md`}
-        target="_blank"
-        rel="noreferrer"
-        class="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-text"
-      >
-        Sources and licenses
-      </a>
+      <p class="flex gap-6">
+        <a
+          href={`${REPO_URL}/blob/main/data/README.md`}
+          target="_blank"
+          rel="noreferrer"
+          class={LINK}
+        >
+          Data sources
+        </a>
+        <a href={REPO_URL} target="_blank" rel="noreferrer" class={LINK}>
+          Code
+        </a>
+      </p>
     </footer>
   );
 }
+
+const LINK = "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-text";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseMorphFile, parseMorphLine } from "./morphgnt.ts";
+import { parseMorphFile, parseMorphLine, stripVariantMarkers } from "./morphgnt.ts";
 
 describe("parseMorphLine", () => {
   it("reads chapter, verse, morph code, text, normalized form and lemma", () => {
@@ -22,6 +22,12 @@ describe("parseMorphLine", () => {
     // ί written as ι + combining acute (NFD)
     const line = parseMorphLine("040101 C- -------- και\u0301 και\u0301 καί καί");
     expect(line.text).toBe("καί".normalize("NFC"));
+  });
+
+  it("removes SBLGNT variant markers but keeps punctuation", () => {
+    const line = parseMorphLine("010101 N- ----GSM- ⸀χριστοῦ,⸃ χριστοῦ Χριστοῦ Χριστός");
+    expect(line.text).toBe("χριστοῦ,");
+    expect(stripVariantMarkers("⸀δι’ ⸁⸄αὐτοῦ⸅")).toBe("δι’ αὐτοῦ");
   });
 
   it("rejects a line with the wrong number of columns", () => {
