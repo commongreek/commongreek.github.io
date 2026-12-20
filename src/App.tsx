@@ -8,7 +8,6 @@ import { VocabScreen } from "./features/vocab/VocabScreen";
 import { route } from "./lib/router";
 import type { SectionId } from "./lib/sections";
 import { Nav } from "./lib/ui/Nav";
-import { ThemeToggle } from "./lib/ui/ThemeToggle";
 
 const SCREENS: Record<SectionId, FunctionComponent> = {
   today: TodayScreen,
@@ -33,21 +32,15 @@ export function App() {
   }, [id]);
 
   return (
-    <div class="min-h-dvh md:flex">
-      <aside class="hidden md:sticky md:top-0 md:flex md:h-dvh md:w-[220px] md:shrink-0 md:flex-col md:border-r md:border-border md:bg-surface md:p-4">
-        <p class="px-3 pb-6 pt-2 text-lg font-semibold">Common Greek</p>
-        <div class="flex-1">
+    <div class="min-h-dvh">
+      <header class="flex items-center justify-between gap-6 px-4 pt-[env(safe-area-inset-top)] md:sticky md:top-0 md:z-10 md:grid md:grid-cols-[1fr_auto_1fr] md:border-b md:border-border md:bg-surface md:px-8">
+        <p class="py-2 font-semibold md:text-lg">Common Greek</p>
+        <div class="hidden md:block">
           <Nav />
         </div>
-        <ThemeToggle />
-      </aside>
-
-      <header class="flex items-center justify-between px-4 pt-[env(safe-area-inset-top)] md:hidden">
-        <p class="py-2 font-semibold">Common Greek</p>
-        <ThemeToggle />
       </header>
 
-      <main class="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:px-12 md:pb-0">
+      <main class="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:px-12 md:pb-0">
         <Current />
       </main>
 

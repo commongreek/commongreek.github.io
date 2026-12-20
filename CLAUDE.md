@@ -21,7 +21,7 @@ Read these before starting work:
 ## Hard rules
 
 - **Small and fast.** No large UI libraries. Load Greek text one book at a time. Never bundle audio. Self-host a subset of Gentium Book Plus. Check bundle size when adding a dependency.
-- **Both themes.** Every screen works in light and dark mode (`prefers-color-scheme`, with a manual override). Colors come only from the theme tokens in `docs/design.md`, exposed as Tailwind utilities (`bg-surface`, `text-muted`, `bg-accent`…). No raw hex values or default Tailwind palette colors (`blue-600`, `gray-500`) in components.
+- **Both themes.** Every screen works in light and dark mode (follows `prefers-color-scheme`; there is no theme switch in the app). Colors come only from the theme tokens in `docs/design.md`, exposed as Tailwind utilities (`bg-surface`, `text-muted`, `bg-accent`…). No raw hex values or default Tailwind palette colors (`blue-600`, `gray-500`) in components.
 - **Two browsers.** Desktop is Brave (Chromium); phone is Safari on iPhone as an installed PWA. Test both. Recording must handle WebM/Opus (Brave) and MP4/AAC (Safari).
 - **Plain language.** UI copy uses plain English. Grammar terms the learner must learn (declension, aorist, middle, etc.) get a dotted underline and a tap-to-open definition. Say "Speak along", not "shadowing".
 - **Restored Koine pronunciation** (Randall Buth's system) everywhere sounds are described or generated.

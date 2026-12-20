@@ -7,7 +7,7 @@ Build in this order. Each milestone should be usable on its own. Don't start v2 
 ### 1. Project setup
 - Vite + TypeScript (strict) + Preact + `@preact/signals`, Vitest, ESLint/Prettier.
 - `vite-plugin-pwa` with a manifest (name "Common Greek"), installable on iPhone Safari and Brave.
-- Tailwind CSS v4 via `@tailwindcss/vite`, set up with the theme tokens exactly as in `docs/design.md` (Tailwind setup), light and dark, with a manual override.
+- Tailwind CSS v4 via `@tailwindcss/vite`, set up with the theme tokens exactly as in `docs/design.md` (Tailwind setup), light and dark, following the system setting.
 - App shell: bottom tabs on mobile, sidebar on desktop, five empty sections.
 - **Done when:** `npm run build` passes, the app installs to the iPhone Home Screen and works offline.
 

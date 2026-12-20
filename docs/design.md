@@ -6,7 +6,7 @@ The prototypes are a guide, not pixel specs. Sample numbers in them are placehol
 
 ## Navigation
 
-Five sections, in this order. Mobile uses a bottom tab bar; desktop uses a left sidebar (220px).
+Five sections, in this order. Mobile uses a bottom tab bar; desktop uses a top bar with the app name, the section links in a row.
 
 | Section | What it is |
 | --- | --- |
@@ -68,9 +68,8 @@ Styling uses Tailwind CSS v4 (`@tailwindcss/vite`). The tokens above are CSS cus
   --accent: #2F55C8; --accent-soft: #EAF0FD; --on-accent: #FFFFFF; --amber: #8F4506; --amber-soft: #FCEFDD;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { /* dark values */ }
+  :root { /* dark values */ }
 }
-:root[data-theme="dark"] { /* dark values */ }
 
 @theme inline {
   --color-bg: var(--bg); --color-surface: var(--surface); --color-border: var(--border);
@@ -82,7 +81,7 @@ Styling uses Tailwind CSS v4 (`@tailwindcss/vite`). The tokens above are CSS cus
 }
 ```
 
-- The manual override sets `data-theme="light"` or `"dark"` on `<html>`; with no attribute the system setting wins.
+- The theme follows the system setting (`prefers-color-scheme`). There is no theme switch in the app.
 - Use only these colors (`bg-surface`, `text-muted`, `border-border`, `bg-accent text-on-accent`, `text-amber`…), never Tailwind's default palette.
 - Greek text uses `font-greek`.
 - Default Tailwind spacing, radius and type scales are fine; the sizes below are targets, not exact values.
@@ -95,5 +94,5 @@ Styling uses Tailwind CSS v4 (`@tailwindcss/vite`). The tokens above are CSS cus
 ## Layout
 
 - Mobile is designed at 390×844. Cards have 18–24px radius, 16px side margins.
-- Desktop: sidebar 220px, content padding 36–48px, reading column max 660px, detail panel 340–360px.
+- Desktop: top navigation bar, content padding 36–48px, reading column max 660px, detail panel 340–360px.
 - Touch targets at least 44px.
