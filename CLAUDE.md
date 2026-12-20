@@ -11,6 +11,7 @@ Read these before starting work:
 ## Stack
 
 - TypeScript (strict), Vite, Preact with `@preact/signals`.
+- Tailwind CSS v4 via `@tailwindcss/vite` for all styling. No component library.
 - `vite-plugin-pwa` for the service worker and manifest.
 - Dexie (IndexedDB) for all user data. No server, no accounts, no sync in v1.
 - `ts-fsrs` for scheduling vocab cards and spoken passages.
@@ -20,7 +21,7 @@ Read these before starting work:
 ## Hard rules
 
 - **Small and fast.** No large UI libraries. Load Greek text one book at a time. Never bundle audio. Self-host a subset of Gentium Book Plus. Check bundle size when adding a dependency.
-- **Both themes.** Every screen works in light and dark mode (`prefers-color-scheme`, with a manual override). Use the tokens in `docs/design.md`; no hard-coded colors in components.
+- **Both themes.** Every screen works in light and dark mode (`prefers-color-scheme`, with a manual override). Colors come only from the theme tokens in `docs/design.md`, exposed as Tailwind utilities (`bg-surface`, `text-muted`, `bg-accent`…). No raw hex values or default Tailwind palette colors (`blue-600`, `gray-500`) in components.
 - **Two browsers.** Desktop is Brave (Chromium); phone is Safari on iPhone as an installed PWA. Test both. Recording must handle WebM/Opus (Brave) and MP4/AAC (Safari).
 - **Plain language.** UI copy uses plain English. Grammar terms the learner must learn (declension, aorist, middle, etc.) get a dotted underline and a tap-to-open definition. Say "Speak along", not "shadowing".
 - **Restored Koine pronunciation** (Randall Buth's system) everywhere sounds are described or generated.
@@ -34,6 +35,7 @@ Read these before starting work:
 - Heavy work (pitch tracking, DTW, later the phoneme model) runs in Web Workers.
 - Write unit tests (Vitest) for scheduling, passage coverage, and the Greek-to-IPA converter.
 - Keep components small; state in signals or Dexie live queries, not prop chains.
+- Styling is Tailwind utility classes in the markup. Extract a component, not a custom CSS class, when a pattern repeats. Put CSS in `src/styles/app.css` only for the theme, fonts and base element styles.
 
 ## Commands
 
@@ -42,4 +44,7 @@ Add these to `package.json` in the first milestone, then keep this list current:
 - `npm run dev`: local dev server
 - `npm run build`: type check and production build
 - `npm run test`: Vitest
-- `npm run data`: fetch and convert MorphGNT into `public/data/`
+- `npm run data`: fetch and convert MorphGNT into `public/data/` (stub until milestone 2)
+- `npm run preview`: serve the production build (also on the local network)
+- `npm run lint`: ESLint
+- `npm run format` / `npm run format:check`: Prettier (Markdown files are not formatted)
