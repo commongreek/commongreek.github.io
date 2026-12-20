@@ -14,7 +14,7 @@ Build in this order. Each milestone should be usable on its own. Don't start v2 
 ### 2. Data pipeline
 - `npm run data`: fetch MorphGNT (SBLGNT), convert to per-book JSON in `public/data/` (verse, token, lemma, parsing code, normalized form).
 - Build a lemma frequency list for the whole NT.
-- Add short glosses from the Dodson lexicon, keyed by lemma.
+- Add short glosses from MorphGNT's lexicon (`lexemes.yaml`, based on the Dodson lexicon), keyed by lemma. Every lemma must have a gloss.
 - Record sources and licenses in `data/README.md`.
 - **Done when:** one book loads in the browser in one request, and types are shared between script and app.
 

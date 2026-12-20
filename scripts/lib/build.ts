@@ -8,49 +8,31 @@ import {
   type Token,
   type Verse,
 } from "../../src/types/data.ts";
-import type { DodsonEntry } from "./dodson.ts";
+import type { LexEntry } from "./lexemes.ts";
 import type { MorphLine } from "./morphgnt.ts";
 import { SOURCES, type BookSource } from "./sources.ts";
 
-export type Lookup = (lemma: string) => DodsonEntry | undefined;
-
-/** Lowercase, with accents and breathings removed. */
-export function fold(word: string): string {
-  return word.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
+export type Lookup = (lemma: string) => LexEntry | undefined;
 
 /**
- * Spellings to try for a MorphGNT lemma. A letter in brackets is optional,
- * so "οὕτω(ς)" gives "οὕτω(ς)", "οὕτως" and "οὕτω".
- */
-export function spellings(lemma: string): string[] {
-  if (!/\(.+\)/.test(lemma)) return [lemma];
-  return [lemma, lemma.replace(/\((.+?)\)/g, "$1"), lemma.replace(/\(.+?\)/g, "")];
-}
-
-/**
- * Find a lemma's Dodson entry. For each spelling (see `spellings`), and then for a
- * known different spelling in `aliases`, try an exact match, then a match that
- * ignores accents and case (only when exactly one Dodson lemma has that form).
+ * Find a lemma's meaning: a hand-written override first, then lexemes.yaml.
+ * Only exact lemma matches count; there is no guessing by spelling.
  */
 export function makeLookup(
-  dodson: Map<string, DodsonEntry>,
-  aliases: Record<string, string> = {},
+  lexemes: Map<string, LexEntry>,
+  overrides: Record<string, Partial<LexEntry> & { gloss: string }> = {},
 ): Lookup {
-  const folded = new Map<string, DodsonEntry | null>();
-  for (const [lemma, entry] of dodson) {
-    const key = fold(lemma);
-    folded.set(key, folded.has(key) ? null : entry);
-  }
-  const find = (word: string) => dodson.get(word) ?? folded.get(fold(word)) ?? undefined;
   return (lemma) => {
-    for (const word of spellings(lemma)) {
-      const entry = find(word);
-      if (entry) return entry;
-    }
-    const alias = aliases[lemma];
-    return alias === undefined ? undefined : find(alias);
+    const base = lexemes.get(lemma);
+    const override = overrides[lemma];
+    if (!override) return base;
+    return { headword: override.headword ?? base?.headword ?? lemma, gloss: override.gloss };
   };
+}
+
+/** Lemmas that have no meaning. `npm run data` fails if this list is not empty. */
+export function missingMeanings(lexicon: Lexicon): string[] {
+  return lexicon.entries.filter((e) => e[1].trim() === "").map((e) => e[0]);
 }
 
 export function buildBook(source: BookSource, lines: MorphLine[], lookup: Lookup): BookFile {

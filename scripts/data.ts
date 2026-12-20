@@ -1,4 +1,4 @@
-// npm run data: download MorphGNT (SBLGNT) and the Dodson lexicon, and write
+// npm run data: download MorphGNT (SBLGNT) and its lexicon (lexemes.yaml), and write
 // public/data/books.json, public/data/lexicon.json and public/data/books/<id>.json.
 // Downloads are kept in data/.cache so later runs work offline.
 
@@ -6,14 +6,14 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { DATA_FORMAT, type BookIndex } from "../src/types/data.ts";
-import { bookInfo, buildBook, buildLexicon, makeLookup } from "./lib/build.ts";
-import { DODSON_ALIASES } from "./lib/aliases.ts";
-import { parseDodson } from "./lib/dodson.ts";
+import { bookInfo, buildBook, buildLexicon, makeLookup, missingMeanings } from "./lib/build.ts";
+import { parseLexemes } from "./lib/lexemes.ts";
+import { GLOSS_OVERRIDES } from "./lib/overrides.ts";
 import { parseMorphFile } from "./lib/morphgnt.ts";
 import {
   BOOKS,
-  DODSON_COMMIT,
-  DODSON_URL,
+  LEXEMES_COMMIT,
+  LEXEMES_URL,
   MORPHGNT_COMMIT,
   morphgntUrl,
   SOURCES,
@@ -47,9 +47,11 @@ async function writeJson(path: string, value: unknown): Promise<{ raw: number; g
 const kb = (n: number) => `${(n / 1024).toFixed(0)} kB`.padStart(7);
 
 async function main() {
-  console.log(`MorphGNT ${MORPHGNT_COMMIT.slice(0, 7)}, Dodson ${DODSON_COMMIT.slice(0, 7)}`);
-  const dodson = parseDodson(await download(DODSON_URL, `dodson-${DODSON_COMMIT.slice(0, 7)}.xml`));
-  const lookup = makeLookup(dodson, DODSON_ALIASES);
+  console.log(`MorphGNT ${MORPHGNT_COMMIT.slice(0, 7)}, lexemes ${LEXEMES_COMMIT.slice(0, 7)}`);
+  const lexemes = parseLexemes(
+    await download(LEXEMES_URL, `lexemes-${LEXEMES_COMMIT.slice(0, 7)}.yaml`),
+  );
+  const lookup = makeLookup(lexemes, GLOSS_OVERRIDES);
 
   const parsed = await Promise.all(
     BOOKS.map(async (book) => {
@@ -82,21 +84,20 @@ async function main() {
   );
   const lexSize = await writeJson(join(OUT, "lexicon.json"), lexicon);
 
-  const missing = lexicon.entries.filter((e) => e[1] === "");
-  const missingTokens = missing.reduce((n, e) => n + e[3], 0);
   console.log(
     `\nlexicon: ${lexicon.entries.length} lemmas, ${lexicon.tokens} words ${kb(lexSize.raw)} ${kb(lexSize.gzip)} gzip`,
   );
   console.log(`largest book: ${largest.id} ${kb(largest.gzip)} gzip`);
-  console.log(
-    `no gloss: ${missing.length} lemmas (${((missingTokens / lexicon.tokens) * 100).toFixed(2)}% of words)` +
-      (missing.length
-        ? `; most frequent: ${missing
-            .slice(0, 10)
-            .map((e) => `${e[0]} (${e[3]})`)
-            .join(", ")}`
-        : ""),
-  );
+
+  // Every word must have a meaning: a student who taps a word must always get one.
+  const missing = missingMeanings(lexicon);
+  if (missing.length > 0) {
+    throw new Error(
+      `${missing.length} lemmas have no meaning: ${missing.join(", ")}. ` +
+        "Add them to scripts/lib/overrides.ts and data/README.md.",
+    );
+  }
+  console.log("meanings: every lemma has one");
 }
 
 await main();

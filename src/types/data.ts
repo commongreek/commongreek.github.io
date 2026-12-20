@@ -45,7 +45,7 @@ export type Token = [text: string, normalized: string, lemma: number, morph: str
 /** A verse and its words. */
 export type Verse = [chapter: number, verse: number, tokens: Token[]];
 
-/** A lemma used in a book, with its short meaning from the Dodson lexicon ("" if none). */
+/** A lemma used in a book, with its short meaning. Every lemma has one. */
 export type BookLemma = [lemma: string, gloss: string];
 
 /** public/data/books/<id>.json: one whole book, enough to show it with no other request. */
@@ -84,7 +84,7 @@ export interface BookIndex {
 
 /**
  * One lemma in public/data/lexicon.json.
- * - headword: dictionary form with article or endings ("λόγος, ὁ"); "" if not in Dodson
+ * - headword: dictionary form with article or endings ("λόγος, ου, ὁ"); the lemma if there is none
  * - count: occurrences in the whole New Testament
  */
 export type LexiconEntry = [lemma: string, gloss: string, headword: string, count: number];

@@ -90,7 +90,7 @@ v1 is a static site with browser storage: no accounts, no backend. Its one new i
 **Data:**
 
 - [MorphGNT](https://github.com/morphgnt/sblgnt): the SBLGNT text with lemma and parsing for every word. Check the license terms of both MorphGNT and SBLGNT before you publish the site.
-- Dodson lexicon: short public-domain glosses.
+- Glosses: MorphGNT's morphological lexicon (CC BY-SA), whose short glosses are based on the public-domain Dodson lexicon.
 - Audio: recorded readings in Restored Koine pronunciation, e.g. from the Biblical Language Center or [KoineGreek.com](https://www.koinegreek.com/resources). Link to the audio rather than copying it, unless the license allows copying.
 
 **Leave out of v1:** accounts, sync, speech recognition and scoring, gamification beyond the streak. Add sync only if you start studying on more than one device.

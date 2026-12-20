@@ -2,10 +2,10 @@ import type { BookId, DataSource } from "../../src/types/data.ts";
 
 // Pinned commits, so every run makes the same data. See data/README.md for licenses.
 export const MORPHGNT_COMMIT = "aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d";
-export const DODSON_COMMIT = "74f70358d4acfaf2f980bf2feb58ab7115cbbcbc";
+export const LEXEMES_COMMIT = "0dca2af89f413cbb24f617ddbdc347e9d798ddf3";
 
 const MORPHGNT_BASE = `https://raw.githubusercontent.com/morphgnt/sblgnt/${MORPHGNT_COMMIT}`;
-export const DODSON_URL = `https://raw.githubusercontent.com/biblicalhumanities/Dodson-Greek-Lexicon/${DODSON_COMMIT}/dodson.xml`;
+export const LEXEMES_URL = `https://raw.githubusercontent.com/morphgnt/morphological-lexicon/${LEXEMES_COMMIT}/lexemes.yaml`;
 
 export const SBLGNT: DataSource = {
   name: "SBL Greek New Testament (SBLGNT)",
@@ -23,16 +23,25 @@ export const MORPHGNT: DataSource = {
   url: "https://github.com/morphgnt/sblgnt",
 };
 
+export const LEXEMES: DataSource = {
+  name: "MorphGNT Morphological Lexicon",
+  credit: `James K. Tauber and contributors, morphgnt/morphological-lexicon (lexemes.yaml). Commit ${LEXEMES_COMMIT.slice(0, 7)}`,
+  license: "CC BY-SA 3.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+  url: "https://github.com/morphgnt/morphological-lexicon",
+};
+
 export const DODSON: DataSource = {
   name: "Dodson Greek-English Lexicon",
-  credit: `Jeffrey Dodson; converted by Ulrik Sandborg-Petersen and the Biblical Humanities project. Commit ${DODSON_COMMIT.slice(0, 7)}`,
+  credit:
+    "Jeffrey Dodson. The meanings in the MorphGNT Morphological Lexicon are based on this lexicon.",
   license: "Public domain (CC0 1.0)",
   licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
   url: "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon",
 };
 
-/** Sources of the generated files. Book files use all three; see data/README.md. */
-export const SOURCES: DataSource[] = [SBLGNT, MORPHGNT, DODSON];
+/** Sources of the generated files; see data/README.md. */
+export const SOURCES: DataSource[] = [SBLGNT, MORPHGNT, LEXEMES, DODSON];
 
 export interface BookSource {
   id: BookId;

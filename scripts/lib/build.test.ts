@@ -1,17 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { buildBook, buildLexicon, bookInfo, fold, makeLookup, spellings } from "./build.ts";
-import type { DodsonEntry } from "./dodson.ts";
+import { bookInfo, buildBook, buildLexicon, makeLookup, missingMeanings } from "./build.ts";
+import type { LexEntry } from "./lexemes.ts";
 import { parseMorphFile } from "./morphgnt.ts";
 
-const DODSON = new Map<string, DodsonEntry>([
-  ["λόγος", { headword: "λόγος, ὁ", gloss: "a word" }],
+const LEXEMES = new Map<string, LexEntry>([
+  ["λόγος", { headword: "λόγος, ου, ὁ", gloss: "a word" }],
   ["ἐν", { headword: "ἐν", gloss: "in" }],
   ["ἀρχή", { headword: "ἀρχή, ῆς, ἡ", gloss: "a beginning" }],
   ["εἰμί", { headword: "εἰμί", gloss: "I am" }],
-  ["οὕτως", { headword: "οὕτως", gloss: "thus" }],
-  ["Μωσῆς", { headword: "Μωσῆς, έως, ὁ", gloss: "Moses" }],
   ["ὁ", { headword: "ὁ, ἡ, τό", gloss: "the" }],
+  ["πῶς", { headword: "πῶς", gloss: "how" }],
+  ["ὀδυνάομαι", { headword: "ὀδυνάω", gloss: "I torment" }],
 ]);
+
+const OVERRIDES = {
+  ὀδυνάομαι: { headword: "ὀδυνάομαι", gloss: "I am in pain" },
+  συναπάγομαι: { gloss: "I am carried away with" },
+};
 
 const JOHN = parseMorphFile(`040101 P- -------- Ἐν Ἐν ἐν ἐν
 040101 N- ----DSF- ἀρχῇ ἀρχῇ ἀρχῇ ἀρχή
@@ -23,24 +28,21 @@ const JOHN = parseMorphFile(`040101 P- -------- Ἐν Ἐν ἐν ἐν
 040201 C- -------- Καὶ Καὶ καί καί
 `);
 
-const lookup = makeLookup(DODSON, { Μωϋσῆς: "Μωσῆς" });
+const lookup = makeLookup(LEXEMES, OVERRIDES);
 
 describe("lemma lookup", () => {
-  it("expands a bracketed optional letter", () => {
-    expect(spellings("οὕτω(ς)")).toEqual(["οὕτω(ς)", "οὕτως", "οὕτω"]);
-    expect(spellings("λόγος")).toEqual(["λόγος"]);
-  });
-
-  it("finds exact matches, bracket spellings and aliases", () => {
+  it("finds exact lemma matches only", () => {
     expect(lookup("λόγος")?.gloss).toBe("a word");
-    expect(lookup("οὕτω(ς)")?.gloss).toBe("thus");
-    expect(lookup("Μωϋσῆς")?.gloss).toBe("Moses");
-    expect(lookup("ἄγνωστος")).toBeUndefined();
+    // πώς ("somehow") must not take the meaning of πῶς ("how")
+    expect(lookup("πώς")).toBeUndefined();
   });
 
-  it("ignores accents and case when only one lemma matches", () => {
-    expect(fold("Ἀρχή")).toBe("αρχη");
-    expect(lookup("αρχη")?.gloss).toBe("a beginning");
+  it("lets an override replace or add a meaning", () => {
+    expect(lookup("ὀδυνάομαι")).toEqual({ headword: "ὀδυνάομαι", gloss: "I am in pain" });
+    expect(lookup("συναπάγομαι")).toEqual({
+      headword: "συναπάγομαι",
+      gloss: "I am carried away with",
+    });
   });
 });
 
@@ -66,9 +68,7 @@ describe("buildBook", () => {
       "καί",
     ]);
     expect(book.lemmas[4]).toEqual(["λόγος", "a word"]);
-    expect(book.lemmas[5]).toEqual(["οὗτος", ""]); // not in the test lexicon
-    const token = book.verses[0]?.[2][4];
-    expect(token).toEqual(["λόγος,", "λόγος", 4, "N-----NSM-"]);
+    expect(book.verses[0]?.[2][4]).toEqual(["λόγος,", "λόγος", 4, "N-----NSM-"]);
   });
 
   it("summarizes the book", () => {
@@ -87,5 +87,10 @@ describe("buildLexicon", () => {
     expect(lexicon.entries[0]).toEqual(["εἰμί", "I am", "εἰμί", 3]);
     const counts = lexicon.entries.map((e) => e[3]);
     expect(counts).toEqual([...counts].sort((a, b) => b - a));
+  });
+
+  it("reports lemmas with no meaning", () => {
+    // οὗτος and καί are not in the test lexicon
+    expect(missingMeanings(lexicon).sort()).toEqual(["καί", "οὗτος"].sort());
   });
 });
