@@ -26,7 +26,7 @@ Read these before starting work:
 - **Plain language.** UI copy uses plain English. Grammar terms the learner must learn (declension, aorist, middle, etc.) get a dotted underline and a tap-to-open definition. Say "Speak along", not "shadowing".
 - **Restored Koine pronunciation** (Randall Buth's system) everywhere sounds are described or generated.
 - **Accessibility.** Real `<button>`/`<a>`/`<label>` elements, 44px touch targets, 4.5:1 text contrast in both themes.
-- **Data licenses.** MorphGNT/SBLGNT and any audio have license terms. Keep attribution in the app's About page and in `data/README.md`. Link to audio sources rather than copying audio unless the license allows it. Don't commit large raw data files; fetch them in the build script.
+- **Data licenses.** MorphGNT/SBLGNT and any audio have license terms. Keep attribution in the app's footer (a short credit line on every page, linking to `data/README.md`), in `data/README.md`, and in the `sources` field of the generated data files. Link to audio sources rather than copying audio unless the license allows it. Don't commit large raw data files; fetch them in the build script.
 - **Storage safety.** Call `navigator.storage.persist()` on first run, and keep an export/import backup of all user data.
 
 ## Conventions

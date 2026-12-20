@@ -1,0 +1,82 @@
+import type { BookId, DataSource } from "../../src/types/data.ts";
+
+// Pinned commits, so every run makes the same data. See data/README.md for licenses.
+export const MORPHGNT_COMMIT = "aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d";
+export const DODSON_COMMIT = "74f70358d4acfaf2f980bf2feb58ab7115cbbcbc";
+
+const MORPHGNT_BASE = `https://raw.githubusercontent.com/morphgnt/sblgnt/${MORPHGNT_COMMIT}`;
+export const DODSON_URL = `https://raw.githubusercontent.com/biblicalhumanities/Dodson-Greek-Lexicon/${DODSON_COMMIT}/dodson.xml`;
+
+export const SBLGNT: DataSource = {
+  name: "SBL Greek New Testament (SBLGNT)",
+  credit: "Copyright 2010 Society of Biblical Literature and Logos Bible Software",
+  license: "CC BY 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  url: "https://github.com/LogosBible/SBLGNT",
+};
+
+export const MORPHGNT: DataSource = {
+  name: "MorphGNT: SBLGNT Edition",
+  credit: `Tauber, J. K., ed. (2017) MorphGNT: SBLGNT Edition. Version 6.12. DOI: 10.5281/zenodo.376200. Commit ${MORPHGNT_COMMIT.slice(0, 7)}`,
+  license: "CC BY-SA 3.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+  url: "https://github.com/morphgnt/sblgnt",
+};
+
+export const DODSON: DataSource = {
+  name: "Dodson Greek-English Lexicon",
+  credit: `Jeffrey Dodson; converted by Ulrik Sandborg-Petersen and the Biblical Humanities project. Commit ${DODSON_COMMIT.slice(0, 7)}`,
+  license: "Public domain (CC0 1.0)",
+  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+  url: "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon",
+};
+
+/** Sources of the generated files. Book files use all three; see data/README.md. */
+export const SOURCES: DataSource[] = [SBLGNT, MORPHGNT, DODSON];
+
+export interface BookSource {
+  id: BookId;
+  name: string;
+  /** MorphGNT file name, e.g. "64-Jn-morphgnt.txt". */
+  file: string;
+}
+
+const LIST: [BookId, string, string][] = [
+  ["Matt", "Matthew", "61-Mt"],
+  ["Mark", "Mark", "62-Mk"],
+  ["Luke", "Luke", "63-Lk"],
+  ["John", "John", "64-Jn"],
+  ["Acts", "Acts", "65-Ac"],
+  ["Rom", "Romans", "66-Ro"],
+  ["1Cor", "1 Corinthians", "67-1Co"],
+  ["2Cor", "2 Corinthians", "68-2Co"],
+  ["Gal", "Galatians", "69-Ga"],
+  ["Eph", "Ephesians", "70-Eph"],
+  ["Phil", "Philippians", "71-Php"],
+  ["Col", "Colossians", "72-Col"],
+  ["1Thess", "1 Thessalonians", "73-1Th"],
+  ["2Thess", "2 Thessalonians", "74-2Th"],
+  ["1Tim", "1 Timothy", "75-1Ti"],
+  ["2Tim", "2 Timothy", "76-2Ti"],
+  ["Titus", "Titus", "77-Tit"],
+  ["Phlm", "Philemon", "78-Phm"],
+  ["Heb", "Hebrews", "79-Heb"],
+  ["Jas", "James", "80-Jas"],
+  ["1Pet", "1 Peter", "81-1Pe"],
+  ["2Pet", "2 Peter", "82-2Pe"],
+  ["1John", "1 John", "83-1Jn"],
+  ["2John", "2 John", "84-2Jn"],
+  ["3John", "3 John", "85-3Jn"],
+  ["Jude", "Jude", "86-Jud"],
+  ["Rev", "Revelation", "87-Re"],
+];
+
+export const BOOKS: BookSource[] = LIST.map(([id, name, code]) => ({
+  id,
+  name,
+  file: `${code}-morphgnt.txt`,
+}));
+
+export function morphgntUrl(book: BookSource): string {
+  return `${MORPHGNT_BASE}/${book.file}`;
+}

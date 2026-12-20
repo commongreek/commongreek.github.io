@@ -7,7 +7,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
     "preview": "vite preview",
     "data": "node scripts/data.ts",
     "lint": "eslint .",
@@ -36,6 +36,7 @@
     "@eslint/js": "^10.0.1",
     "@preact/preset-vite": "^2.10.6",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",

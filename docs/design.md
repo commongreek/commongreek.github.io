@@ -6,7 +6,9 @@ The prototypes are a guide, not pixel specs. Sample numbers in them are placehol
 
 ## Navigation
 
-Five sections, in this order. Mobile uses a bottom tab bar; desktop uses a top bar with the app name, the section links in a row.
+Five sections, in this order. Mobile uses a bottom tab bar; desktop uses a top bar with the app name, the section links centered in a row, and a GitHub icon at the right that links to the source code. On mobile the GitHub icon is at the top right.
+
+Every page ends with a footer: one short credit line for the data sources (SBLGNT, MorphGNT, Dodson, with their licenses) and a "Sources and licenses" link to `data/README.md`. It is part of the page, not fixed, so on mobile it shows above the tab bar when you scroll to the end.
 
 | Section | What it is |
 | --- | --- |

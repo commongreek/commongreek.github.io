@@ -9,4 +9,4 @@ Live site: https://commongreek.github.io (deployed by GitHub Actions on each pus
 - Build order: [`docs/roadmap.md`](docs/roadmap.md)
 - Instructions for Claude Code: [`CLAUDE.md`](CLAUDE.md)
 
-Licensed under MIT (code). Greek text and lexical data keep their own licenses; see `data/README.md` once the data pipeline exists.
+Licensed under MIT (code). Greek text and lexical data keep their own licenses; see [`data/README.md`](data/README.md).

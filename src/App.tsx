@@ -7,7 +7,9 @@ import { TodayScreen } from "./features/today/TodayScreen";
 import { VocabScreen } from "./features/vocab/VocabScreen";
 import { route } from "./lib/router";
 import type { SectionId } from "./lib/sections";
+import { Footer } from "./lib/ui/Footer";
 import { Nav } from "./lib/ui/Nav";
+import { SourceLink } from "./lib/ui/SourceLink";
 
 const SCREENS: Record<SectionId, FunctionComponent> = {
   today: TodayScreen,
@@ -32,17 +34,22 @@ export function App() {
   }, [id]);
 
   return (
-    <div class="min-h-dvh">
+    <div class="flex min-h-dvh flex-col">
       <header class="flex items-center justify-between gap-6 px-4 pt-[env(safe-area-inset-top)] md:sticky md:top-0 md:z-10 md:grid md:grid-cols-[1fr_auto_1fr] md:border-b md:border-border md:bg-surface md:px-8">
         <p class="py-2 font-semibold md:text-lg">Common Greek</p>
         <div class="hidden md:block">
           <Nav />
         </div>
+        <div class="flex justify-end">
+          <SourceLink />
+        </div>
       </header>
 
-      <main class="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:px-12 md:pb-0">
+      <main class="flex-1 md:px-12">
         <Current />
       </main>
+
+      <Footer />
 
       <div class="fixed inset-x-0 bottom-0 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
         <Nav />
