@@ -26,6 +26,7 @@ import {
 } from "../read/readState";
 import { GrammarStep } from "./GrammarStep";
 import { RetellStep } from "./RetellStep";
+import { loadSpoken, spoken, todaysQueue } from "../speak/spokenState";
 import { vocabSummary } from "./vocabCount";
 
 /** Loaded only when Today opens. */
@@ -35,6 +36,7 @@ export function TodayBody() {
 
   useEffect(() => {
     void loadReadData();
+    void loadSpoken();
     void vocabSummary().then(setVocab, (e: unknown) => console.error(e));
   }, []);
 
@@ -77,10 +79,19 @@ export function TodayBody() {
     setOpen(undefined);
   };
 
+  // Read spoken.value so the line updates once the spoken passages have loaded.
+  const speakItems = spoken.value && todaysQueue();
+  const due = speakItems.filter((q) => q.kind === "due").length;
+  const fresh = speakItems.find((q) => q.kind === "new");
+  const freshEntry = fresh && d.byId.get(fresh.id);
   const detail: Record<RoutineStep, string> = {
     vocab: vocab,
-    speak:
-      "The recorder comes in a later version. For now, speak along on your own, then mark it done.",
+    speak: [
+      due > 0 && `${due} due`,
+      freshEntry && `${due > 0 ? "then" : "New:"} ${name(freshEntry)}`,
+    ]
+      .filter(Boolean)
+      .join(", "),
     read: [reread && `Re-read ${name(reread)}`, next && `${reread ? "then" : "Read"} ${name(next)}`]
       .filter(Boolean)
       .join(", "),
@@ -89,6 +100,7 @@ export function TodayBody() {
   };
   const href: Partial<Record<RoutineStep, string>> = {
     vocab: "#/vocab",
+    speak: "#/speak",
     read: "#/read",
   };
   const done = doneCount(day);
@@ -155,15 +167,6 @@ export function TodayBody() {
                   </div>
                   {state === "done" ? (
                     <span class="text-sm font-medium text-accent">Done</span>
-                  ) : step.id === "speak" ? (
-                    // Until Speak along is built (milestone 7), the step is marked done by hand.
-                    <button
-                      type="button"
-                      onClick={() => void finish("speak")}
-                      class={startClass(state)}
-                    >
-                      Mark done
-                    </button>
                   ) : (
                     start
                   )}

@@ -1,9 +1,13 @@
-import { Placeholder, Screen } from "../../lib/ui/Screen";
+import { LazyBody } from "../../lib/ui/LazyBody";
+import { Screen } from "../../lib/ui/Screen";
 
 export function SpeakScreen() {
   return (
-    <Screen title="Speak along">
-      <Placeholder>Read aloud with a recorded reader, record your take and rate it.</Placeholder>
+    <Screen title="Speak along" wide>
+      <LazyBody
+        load={() => import("./SpeakBody").then((m) => m.SpeakBody)}
+        failed="Speak along could not be loaded."
+      />
     </Screen>
   );
 }

@@ -49,8 +49,10 @@ Build in this order. Each milestone should be usable on its own. Don't start v2 
 - **Done when:** a full daily session can be run from Today.
 
 ### 7. Speak along and spaced speaking
-- Play reference audio (linked, not bundled), record takes with MediaRecorder (WebM/Opus and MP4/AAC).
-- Playback of reader and own take; speed control.
+- Record takes with MediaRecorder (WebM/Opus and MP4/AAC).
+- Playback of own take; speed control. The last take is kept next to the new one.
+- **Record-only in v1:** no reference audio yet. KoineGreek.com's terms forbid deep-linking and limit downloads to patrons' personal use, and the only freely linkable Restored Koine readings are single chapters. Reference audio (added by the learner, stored only on the device) can come later.
+- "Show how to say each word" puts the Restored Koine respelling under each word.
 - Rating Stumbled / Okay / Smooth schedules the passage (roughly 1, 3, 7, 21, 60 days) via `ts-fsrs`.
 - Due passages come first in the Speak along step.
 - **Done when:** recording works on both iPhone Safari and Brave, and due passages come back on schedule.
