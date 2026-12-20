@@ -21,15 +21,15 @@ Build in this order. Each milestone should be usable on its own. Don't start v2 
 ### 3. Storage
 - Dexie schema: cards, review logs, passage schedules, recordings, routine log, settings.
 - `navigator.storage.persist()` on first run.
-- Export all data to a JSON file (recordings included or as a zip) and import it back.
-- **Done when:** export then import on a fresh browser restores everything.
+- **Done when:** the database and its tables exist on first run, data survives a reload, and `persist()` is requested. (Export and import moved to milestone 4: there is no data to protect before the first reviews.)
 
 ### 4. Vocab
 - Deck built from lemmas in NT frequency order; 5–10 new cards a day (setting).
 - `ts-fsrs` scheduling; Again / Hard / Good / Easy with next interval shown.
 - Card: Greek word, article, frequency, meaning, grammar info, an example verse. Play sound if audio exists.
 - A small letter deck (letter + sound) for the first weeks, which can be retired.
-- **Done when:** a daily review session works and schedules persist.
+- Export all data to one JSON file (recordings included as base64) and import it back. Finish this before daily use starts.
+- **Done when:** a daily review session works, schedules persist, and export then import on a fresh browser restores everything.
 
 ### 5. Reader and passage picker
 - Reader for one passage at a time; tap a word for lemma, parsing (in plain words), meaning, other occurrences, Add to deck.
