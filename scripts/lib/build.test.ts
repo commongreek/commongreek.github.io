@@ -108,7 +108,9 @@ describe("buildLexicon", () => {
 describe("buildExamples", () => {
   const john = buildBook({ id: "John", name: "John", file: "64-Jn-morphgnt.txt" }, JOHN, lookup);
   const lexicon = buildLexicon([JOHN], lookup);
-  const examples = buildExamples([john], lexicon);
+  const examples = buildExamples([john], lexicon, (book, c, v) =>
+    c === 1 && v === 1 ? `${book.name} ${c}:${v} in English` : "",
+  );
 
   it("gives every lemma an example, in lexicon order, with the word marked", () => {
     expect(examples).toHaveLength(lexicon.entries.length);
@@ -116,9 +118,10 @@ describe("buildExamples", () => {
     const [book, chapter, verse, text, word] = examples[i] ?? [];
     expect([book, chapter, verse]).toEqual(["John", 1, 1]);
     expect(text?.split(" ")[word ?? -1]).toBe("λόγος,");
+    expect(examples[i]?.[5]).toBe("John 1:1 in English");
   });
 
-  it("prefers a verse of 5 to 25 words over a shorter one", () => {
+  it("prefers a verse with English, then a verse of 5 to 25 words", () => {
     // εἰμί is in 1:1 (5 words) and 1:2 (2 words): 1:1 wins.
     const i = lexicon.entries.findIndex((e) => e[0] === "εἰμί");
     expect(examples[i]?.slice(0, 3)).toEqual(["John", 1, 1]);

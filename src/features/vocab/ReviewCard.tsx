@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "preact/hooks";
+import { Fragment } from "preact";
+import { pronounce, RESPELL_KEY } from "../../lib/koine";
 import { GRADES, type GradeValue } from "../../lib/srs";
 import { frequencyLine, grammarLine, headwordLines, splitExample } from "./cardText";
 import { LETTER_NOTES } from "./letters";
@@ -126,8 +128,25 @@ export function ReviewCard({ state }: { state: Review }) {
 
 function LemmaBack({ entry }: { entry: Extract<Review["content"], { kind: "lemma" }>["entry"] }) {
   const ex = example.value;
+  const say = pronounce(entry[0]);
   return (
     <div>
+      <p class="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="text-sm text-muted">Say it</span>
+        <span class="text-lg font-medium tracking-wide">{say.respelling}</span>
+        <span class="text-sm text-muted">[{say.ipa}]</span>
+      </p>
+      <details class="-mt-3 mb-4 text-sm text-muted">
+        <summary class="cursor-pointer py-3">How to read this</summary>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          {RESPELL_KEY.map(([spelling, sound]) => (
+            <Fragment key={spelling}>
+              <dt class="font-medium text-text">{spelling}</dt>
+              <dd>{sound}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </details>
       <p class="text-lg">{entry[1]}</p>
       <p class="mt-1 text-sm text-muted">{grammarLine(entry)}</p>
       {ex && (
@@ -135,6 +154,7 @@ function LemmaBack({ entry }: { entry: Extract<Review["content"], { kind: "lemma
           <blockquote lang="grc" class="font-greek text-xl leading-relaxed">
             <ExampleText text={ex.example[3]} word={ex.example[4]} />
           </blockquote>
+          {ex.example[5] && <p class="mt-2 leading-relaxed">{ex.example[5]}</p>}
           <figcaption class="mt-1 text-sm text-muted">{ex.reference}</figcaption>
         </figure>
       )}

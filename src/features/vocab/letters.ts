@@ -88,7 +88,7 @@ export const LETTERS: readonly Letter[] = [
 export const LETTER_NOTES: readonly string[] = [
   "Breathing marks (ἁ, ἀ) are not said: ὁ sounds like “o”.",
   "A small ι written under a vowel (ᾳ, ῃ, ῳ) is not said.",
-  "Say the syllable with the accent mark (ά, ᾶ, ὰ) a little louder and longer.",
+  "Say the syllable with the accent mark (ά, ᾶ, ὰ) a little louder and longer. In “Say it” on word cards, that syllable is in capitals: LOH-ghohs.",
 ];
 
 /** Keys in study order, for the queue. */

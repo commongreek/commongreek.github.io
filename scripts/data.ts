@@ -1,4 +1,5 @@
-// npm run data: download MorphGNT (SBLGNT) and its lexicon (lexemes.yaml), and write
+// npm run data: download MorphGNT (SBLGNT), its lexicon (lexemes.yaml) and the Berean
+// Standard Bible (English for the example verses), and write
 // public/data/books.json, public/data/lexicon.json and public/data/books/<id>.json.
 // Downloads are kept in data/.cache so later runs work offline.
 
@@ -15,11 +16,15 @@ import {
   makeLookup,
   missingMeanings,
 } from "./lib/build.ts";
+import { createHash } from "node:crypto";
+import { parseBsb } from "./lib/bsb.ts";
 import { parseLexemes } from "./lib/lexemes.ts";
 import { GLOSS_OVERRIDES } from "./lib/overrides.ts";
 import { parseMorphFile } from "./lib/morphgnt.ts";
 import {
   BOOKS,
+  BSB_SHA256,
+  BSB_URL,
   LEXEMES_COMMIT,
   LEXEMES_URL,
   MORPHGNT_COMMIT,
@@ -38,10 +43,10 @@ async function download(url: string, name: string): Promise<string> {
   } catch {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Download failed (${res.status}): ${url}`);
-    const text = await res.text();
+    const bytes = Buffer.from(await res.arrayBuffer()); // as served: keep a byte order mark
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, text);
-    return text;
+    await writeFile(path, bytes);
+    return bytes.toString("utf8");
   }
 }
 
@@ -99,7 +104,25 @@ async function main() {
   );
   console.log(`largest book: ${largest.id} ${kb(largest.gzip)} gzip`);
 
-  const files = splitExamples(buildExamples(bookFiles, lexicon));
+  const bsbText = await download(BSB_URL, `bsb-${BSB_SHA256.slice(0, 7)}.txt`);
+  const bsbHash = createHash("sha256").update(bsbText, "utf8").digest("hex");
+  if (bsbHash !== BSB_SHA256)
+    throw new Error(
+      `bsb.txt has changed (sha256 ${bsbHash}). Check the new text and its license, ` +
+        "then update BSB_SHA256 in scripts/lib/sources.ts and delete data/.cache/bsb-*.txt.",
+    );
+  const bsb = parseBsb(bsbText);
+  const examples = buildExamples(
+    bookFiles,
+    lexicon,
+    (book, chapter, verse) => bsb.get(`${book.name} ${chapter}:${verse}`) ?? "",
+  );
+  const noEnglish = examples.filter((e) => !e[5]);
+  console.log(
+    `english: BSB ${bsb.size} verses; ${noEnglish.length} examples without English` +
+      (noEnglish.length ? ` (${noEnglish.map((e) => `${e[0]} ${e[1]}:${e[2]}`).join(", ")})` : ""),
+  );
+  const files = splitExamples(examples);
   const exSizes: number[] = [];
   for (const [n, file] of files.entries()) {
     exSizes.push((await writeJson(join(OUT, "examples", `${n}.json`), file)).gzip);

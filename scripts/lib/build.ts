@@ -113,14 +113,21 @@ const EXAMPLE_BOOKS = new Set(["John", "1John", "Mark"]);
 /**
  * One example verse for each lemma: the shortest verse of 5 to 25 words that contains it,
  * from John, 1 John or Mark when there is one there. Ties go to the earlier verse.
+ * `english` gives the verse in English ("" if none); verses with English are preferred.
  */
-export function buildExamples(books: BookFile[], lexicon: Lexicon): Example[] {
-  type Candidate = { example: Example; score: [number, number, number] };
+export function buildExamples(
+  books: BookFile[],
+  lexicon: Lexicon,
+  english: (book: BookFile, chapter: number, verse: number) => string = () => "",
+): Example[] {
+  type Candidate = { example: Example; score: number[] };
   const best = new Map<string, Candidate>();
   for (const book of books) {
     for (const [chapter, verse, tokens] of book.verses) {
       const words = tokens.map((t) => t[0]);
-      const score: [number, number, number] = [
+      const translation = english(book, chapter, verse);
+      const score = [
+        translation ? 0 : 1,
         EXAMPLE_BOOKS.has(book.id) ? 0 : 1,
         words.length >= 5 && words.length <= 25 ? 0 : 1,
         words.length,
@@ -132,7 +139,10 @@ export function buildExamples(books: BookFile[], lexicon: Lexicon): Example[] {
         seen.add(lemma);
         const current = best.get(lemma);
         if (current && !isBetter(score, current.score)) return;
-        best.set(lemma, { example: [book.id, chapter, verse, words.join(" "), index], score });
+        best.set(lemma, {
+          example: [book.id, chapter, verse, words.join(" "), index, translation],
+          score,
+        });
       });
     }
   }
@@ -156,7 +166,7 @@ export function splitExamples(examples: Example[]): Examples[] {
   return files;
 }
 
-function isBetter(a: [number, number, number], b: [number, number, number]): boolean {
+function isBetter(a: number[], b: number[]): boolean {
   for (let i = 0; i < a.length; i++) {
     if (a[i] !== b[i]) return (a[i] ?? 0) < (b[i] ?? 0);
   }

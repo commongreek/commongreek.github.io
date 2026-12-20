@@ -8,7 +8,7 @@ The prototypes are a guide, not pixel specs. Sample numbers in them are placehol
 
 Five sections, in this order. Mobile uses a bottom tab bar; desktop uses a top bar with the app name, the section links centered in a row, and a Settings icon at the right. On mobile the Settings icon is at the top right.
 
-Every page ends with a footer: one short credit line for the data sources (SBLGNT, MorphGNT and its lexicon, Dodson, with their licenses), a "Data sources" link to `data/README.md`, and a "Code" link to the repository on GitHub. It is part of the page, not fixed, so on mobile it shows above the tab bar when you scroll to the end.
+Every page ends with a footer: one short credit line for the data sources (SBLGNT, MorphGNT and its lexicon, Dodson, the Berean Standard Bible, with their licenses), a "Data sources" link to `data/README.md`, and a "Code" link to the repository on GitHub. It is part of the page, not fixed, so on mobile it shows above the tab bar when you scroll to the end.
 
 | Section | What it is |
 | --- | --- |

@@ -15,6 +15,7 @@ licenses, listed here. The generated files also list their sources in a `sources
 | [MorphGNT: SBLGNT Edition](https://github.com/morphgnt/sblgnt) | Lemmas, parsing codes, normalized forms | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | commit `aaed91e` |
 | [MorphGNT Morphological Lexicon](https://github.com/morphgnt/morphological-lexicon) | Short meanings and dictionary forms (`lexemes.yaml`) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | commit `0dca2af` |
 | [Dodson Greek-English Lexicon](https://github.com/biblicalhumanities/Dodson-Greek-Lexicon) | Not downloaded; the meanings in `lexemes.yaml` are based on it | Public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)) | — |
+| [Berean Standard Bible (BSB)](https://bereanbible.com) | English of the example verses (`bsb.txt`) | Public domain ("dedicated to the public domain", [terms](https://berean.bible/terms.htm)) | sha256 `2ac3af1…` (the URL has no version, so the script checks the hash) |
 
 Credits:
 
@@ -22,6 +23,9 @@ Credits:
 - MorphGNT: Tauber, J. K., ed. (2017) _MorphGNT: SBLGNT Edition_. Version 6.12 [Data set]. https://github.com/morphgnt/sblgnt DOI: 10.5281/zenodo.376200
 - MorphGNT Morphological Lexicon: James K. Tauber and contributors, https://github.com/morphgnt/morphological-lexicon
 - Dodson: Jeffrey Dodson's lexicon of the Greek New Testament.
+- BSB: The Holy Bible, Berean Standard Bible, BSB, produced in cooperation with Bible Hub,
+  Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible
+  Translation Committee. Dedicated to the public domain.
 
 ## License of the generated files
 
@@ -65,7 +69,8 @@ These are not from a source. Each one says why it was needed.
 - **Example verses** (`public/data/examples/<n>.json`, 500 lemmas per file in frequency
   order). For each lemma: the shortest verse of 5 to 25 words that contains it, from John,
   1 John or Mark when there is one (the first-year reading in `docs/plan.md`), otherwise
-  from any book.
+  from any book. Each example has the same verse in English from the BSB, matched by
+  book, chapter and verse; a verse with English is preferred (today every example has one).
 
 ## What the script changes in the text
 
@@ -98,3 +103,22 @@ system. The hints are our own wording.
     in *stop*).
   - The accent is stress. Buth does not say this directly, but he rejects pitch accent as
     hard for learners and aims for a system close to Modern Greek, which uses stress.
+
+## Word pronunciation
+
+Word cards show how to say the word ("Say it": `LOH-ghohs [ˈlo.ɣos]`). The converter
+(`src/lib/koine.ts`, with tests) uses the letter sounds above, plus these rules:
+
+- **From Buth:** η is [e]; οι = υ = [y]; αυ/ευ/ηυ end in [v], or [f] before θ κ ξ π σ τ φ χ ψ;
+  breathing marks and the small ι under a vowel are not said.
+- **From the check page only:** γ is [ŋ] before γ κ ξ χ, and the next γ or κ is then [ɡ]
+  (ἄγγελος [ˈaŋ.ɡɛ.los]); π after μ is [b] and τ after ν is [d] (πάντα [ˈpan.da]);
+  σ is [z] before a voiced consonant (κόσμος [ˈko.zmos]).
+- **Our choices:** the stress is on the syllable with the accent mark. αυ/ευ/ηυ at the end
+  of a word end in [f], as in Modern Greek. Double consonants
+  (λλ, ββ) are written as they are spelled, because neither source says how to say them.
+  Syllables split so that each one starts with a consonant group that can start a Greek
+  word (ἄν-θρω-πος). The respelling is our own. Each vowel has one spelling that English
+  readers say the same way in any syllable: "ah" α, "eh" ε/αι, "ay" η, "ee" ι/ει, "oh" ο/ω,
+  "oo" ου, "ü" υ/οι. Consonants: "gh" [ɣ], "y" [ʝ], "dh" [ð], "th" [θ], "kh" [x]. The card
+  explains these under "How to read this".

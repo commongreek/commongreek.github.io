@@ -1,7 +1,7 @@
 // Data files made by `npm run data` (scripts/data.ts) and read by the app.
 // Change DATA_FORMAT when the shape of these types changes.
 
-export const DATA_FORMAT = 2;
+export const DATA_FORMAT = 3;
 
 /** OSIS book ids, in New Testament order. */
 export type BookId =
@@ -115,7 +115,15 @@ export interface Lexicon {
  * - text: the verse as printed, words separated by single spaces
  * - word: index (in text.split(" ")) of the first word with this lemma
  */
-export type Example = [book: BookId, chapter: number, verse: number, text: string, word: number];
+export type Example = [
+  book: BookId,
+  chapter: number,
+  verse: number,
+  text: string,
+  word: number,
+  /** The verse in the Berean Standard Bible; "" if it has no matching verse. */
+  english: string,
+];
 
 /** Lemmas per examples file. */
 export const EXAMPLES_PER_FILE = 500;

@@ -40,8 +40,20 @@ export const DODSON: DataSource = {
   url: "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon",
 };
 
+/** The BSB file has no version in its URL, so the build checks this hash. */
+export const BSB_URL = "https://bereanbible.com/bsb.txt";
+export const BSB_SHA256 = "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96";
+
+export const BSB: DataSource = {
+  name: "Berean Standard Bible (BSB)",
+  credit: "The Holy Bible, Berean Standard Bible, BSB. Dedicated to the public domain.",
+  license: "Public domain",
+  licenseUrl: "https://berean.bible/terms.htm",
+  url: "https://bereanbible.com",
+};
+
 /** Sources of the generated files; see data/README.md. */
-export const SOURCES: DataSource[] = [SBLGNT, MORPHGNT, LEXEMES, DODSON];
+export const SOURCES: DataSource[] = [SBLGNT, MORPHGNT, LEXEMES, DODSON, BSB];
 
 export interface BookSource {
   id: BookId;

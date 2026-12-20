@@ -31,6 +31,11 @@ Build in this order. Each milestone should be usable on its own. Don't start v2 
 - Export all data to one JSON file (recordings included as base64) and import it back. Finish this before daily use starts.
 - **Done when:** a daily review session works, schedules persist, and export then import on a fresh browser restores everything.
 
+### 4b. Word pronunciation
+- Rule-based Greek-to-IPA converter for Restored Koine (`src/lib/koine.ts`, with tests), moved forward from v2.
+- Word cards show "Say it" with a plain respelling (stressed syllable in capitals) and the IPA.
+- **Done when:** every lemma gets a pronunciation, and the tested words match the letter deck rules.
+
 ### 5. Reader and passage picker
 - Reader for one passage at a time; tap a word for lemma, parsing (in plain words), meaning, other occurrences, Add to deck.
 - Coverage: share of tokens whose lemma is a known card. Show it per passage.
@@ -59,5 +64,5 @@ Build in this order. Each milestone should be usable on its own. Don't start v2 
 ## v2
 
 - **Prosody compare:** pitch and loudness tracking plus DTW alignment in a Web Worker; overlay chart and flagged spots on the Speak along screen.
-- **Phoneme check (desktop only):** rule-based Greek-to-IPA converter for Restored Koine (with tests), quantized wav2vec2 phoneme model via transformers.js, background download as described in `docs/plan.md` (Tech stack section), and highlighted differences.
+- **Phoneme check (desktop only):** the Greek-to-IPA converter from milestone 4b for the expected sounds, quantized wav2vec2 phoneme model via transformers.js, background download as described in `docs/plan.md` (Tech stack section), and highlighted differences.
 - **Sync** between devices, only if needed.
